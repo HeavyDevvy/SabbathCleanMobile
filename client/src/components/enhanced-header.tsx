@@ -77,16 +77,22 @@ const EnhancedHeader = memo(function EnhancedHeader({
   };
 
   return (
-    <header className="sticky top-0 z-50 shadow-sm" style={{ backgroundColor: '#44062D' }}>
+    <header className="sticky top-0 z-50 shadow-sm safe-area-top" style={{ backgroundColor: '#44062D' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-auto py-2">
+        <div className="flex justify-between items-center h-auto py-2 sm:py-2">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <div className="flex items-center space-x-3">
-              <img src={logo} alt="Berry Events logo" className="h-[90px] w-[90px] object-contain" loading="eager" data-critical="true" />
+          <Link href="/" className="flex items-center min-h-[44px]">
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              <img 
+                src={logo} 
+                alt="Berry Events logo" 
+                className="h-[60px] w-[60px] sm:h-[80px] sm:w-[80px] lg:h-[90px] lg:w-[90px] object-contain" 
+                loading="eager" 
+                data-critical="true" 
+              />
               <div className="hidden sm:block">
-                <span className="text-base font-bold text-white">Berry Events</span>
-                <p className="text-[10px] text-[#EED1C4] -mt-1">All your home services</p>
+                <span className="text-sm sm:text-base font-bold text-white">Berry Events</span>
+                <p className="text-[9px] sm:text-[10px] text-[#EED1C4] -mt-0.5 sm:-mt-1">All your home services</p>
               </div>
             </div>
           </Link>
@@ -263,16 +269,33 @@ const EnhancedHeader = memo(function EnhancedHeader({
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <Button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            variant="ghost"
-            size="sm"
-            className="md:hidden"
-            data-testid="button-mobile-menu"
-          >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+          {/* Mobile Actions - Cart and Menu */}
+          <div className="md:hidden flex items-center gap-2">
+            {/* Cart Icon - Mobile */}
+            <div className="relative">
+              <CartDrawer />
+              {itemCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full text-xs p-0 flex items-center justify-center" style={{ backgroundColor: '#C56B86', color: 'white' }}>
+                  {itemCount > 9 ? '9+' : itemCount}
+                </Badge>
+              )}
+            </div>
+            
+            {/* Mobile Menu Button */}
+            <Button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              variant="ghost"
+              size="sm"
+              className="min-h-[44px] min-w-[44px] text-white hover:bg-white/10"
+              data-testid="button-mobile-menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Search Bar */}
@@ -292,113 +315,150 @@ const EnhancedHeader = memo(function EnhancedHeader({
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-100">
-            <div className="py-4 space-y-3">
+          <div className="md:hidden border-t" style={{ borderColor: '#EED1C4' }}>
+            <div className="py-3 space-y-1" style={{ backgroundColor: '#F7F2EF' }}>
               {/* Mobile Search */}
-              <div className="px-4 lg:hidden">
+              <div className="px-4 pb-3">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5" style={{ color: '#44062D' }} />
                   <input
-                    type="text"
+                    type="search"
                     placeholder="Search services..."
-                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg"
+                    className="w-full pl-11 pr-4 py-3 border rounded-lg text-base bg-white"
+                    style={{ borderColor: '#EED1C4', color: '#44062D' }}
                   />
                 </div>
               </div>
 
               {/* Navigation Links */}
               <Link 
-                href="/services" 
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                href="/" 
+                className="flex items-center px-4 py-3 font-medium min-h-[44px] hover:bg-white/50 transition-colors"
+                style={{ color: '#44062D' }}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Services
+                <Home className="mr-3 h-5 w-5" />
+                Home
               </Link>
               
-              {/* Shopping Cart - Mobile */}
-              <div className="px-4">
-                <CartDrawer />
-              </div>
-              
               <Link 
-                href="/auth" 
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                href="/services" 
+                className="flex items-center px-4 py-3 font-medium min-h-[44px] hover:bg-white/50 transition-colors"
+                style={{ color: '#44062D' }}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Sign In
+                <LayoutGrid className="mr-3 h-5 w-5" />
+                Services
               </Link>
 
               {isAuthenticated ? (
                 <>
                   <Link 
                     href="/bookings" 
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
+                    <Calendar className="mr-3 h-5 w-5" />
                     My Bookings
                   </Link>
                   <Link 
-                    href="/messages" 
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium flex items-center"
+                    href="/notifications" 
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <MessageSquare className="mr-2 h-4 w-4" />
+                    <Bell className="mr-3 h-5 w-5" />
+                    Notifications
+                    {unreadCount > 0 && (
+                      <Badge className="ml-auto h-6 w-6 rounded-full text-xs p-0 flex items-center justify-center" style={{ backgroundColor: '#C56B86', color: 'white' }}>
+                        {unreadCount > 9 ? '9+' : unreadCount}
+                      </Badge>
+                    )}
+                  </Link>
+                  <Link 
+                    href="/messages" 
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <MessageSquare className="mr-3 h-5 w-5" />
                     Messages
                   </Link>
                   <Link 
                     href="/profile" 
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
+                    <User className="mr-3 h-5 w-5" />
                     Profile
                   </Link>
                   <Link 
                     href="/wallet" 
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium flex items-center"
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
                     onClick={() => setIsMobileMenuOpen(false)}
                     data-testid="mobile-nav-wallet"
                   >
-                    <Wallet className="mr-2 h-4 w-4" />
+                    <Wallet className="mr-3 h-5 w-5" />
                     My Wallet
                   </Link>
                   {user?.isProvider && (
                     <Link 
                       href="/provider-dashboard" 
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                      className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                      style={{ color: '#44062D' }}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
+                      <Shield className="mr-3 h-5 w-5" />
                       Provider Dashboard
                     </Link>
                   )}
+                  
+                  <div className="h-px mx-4 my-2" style={{ backgroundColor: '#EED1C4' }} />
+                  
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center w-full px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors text-red-600"
+                    data-testid="button-logout-mobile"
+                  >
+                    <LogOut className="mr-3 h-5 w-5" />
+                    Sign Out
+                  </button>
                 </>
               ) : (
                 <>
                   <Link 
                     href="/auth" 
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
+                    <User className="mr-3 h-5 w-5" />
                     Sign In
                   </Link>
                   <Link 
                     href="/provider-onboarding" 
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+                    className="flex items-center px-4 py-3 font-medium touch-target hover:bg-white/50 transition-colors"
+                    style={{ color: '#44062D' }}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
+                    <Shield className="mr-3 h-5 w-5" />
                     Become a Provider
                   </Link>
                 </>
               )}
 
-              {/* Mobile CTA Buttons */}
-              <div className="px-4 pt-4 space-y-3">
+              {/* Mobile CTA Button */}
+              <div className="px-4 pt-3 pb-2 safe-area-bottom">
                 <Button
                   onClick={() => {
                     onBookingClick();
                     setIsMobileMenuOpen(false);
                   }}
-                  className="w-full text-white font-semibold hover:opacity-90"
-                  style={{ backgroundColor: '#8B4789' }}
+                  className="w-full text-white font-semibold text-base py-3 touch-target hover:opacity-90"
+                  style={{ backgroundColor: '#C56B86' }}
                   data-testid="button-book-service-mobile"
                 >
                   Book a Service

@@ -1,20 +1,28 @@
 # Berry Events - Design Guidelines
 
 ## Design Approach
-**Reference-Based Hybrid**: Drawing from Airbnb's trust-building card system, Thumbtack's service marketplace clarity, and Stripe's professional restraint. This marketplace requires both emotional trust-building and functional efficiency for booking flows.
+**Mobile-First, iOS-Optimized**: Designed primarily for mobile/iOS devices with a focus on touch interactions, safe areas, and native-feeling experiences. Drawing from Airbnb's trust-building card system, Thumbtack's service marketplace clarity, and Stripe's professional restraint. This marketplace requires both emotional trust-building and functional efficiency for booking flows.
 
-## Typography System
+## Typography System (Mobile-Optimized)
 - **Primary Font**: Inter (Google Fonts) - clean, professional, excellent readability
-- **Headings**: Font weights 700-800, sizes: Hero h1 (text-5xl/6xl), Section h2 (text-3xl/4xl), Card h3 (text-xl/2xl)
-- **Body**: Font weight 400-500, text-base for primary content, text-sm for supporting details
+- **Mobile Headings**: Font weights 700-800, sizes: Hero h1 (text-3xl/4xl sm:text-5xl/6xl), Section h2 (text-2xl sm:text-3xl/4xl), Card h3 (text-lg sm:text-xl/2xl)
+- **Body**: Font weight 400-500, text-base (16px minimum for iOS to prevent auto-zoom), text-sm for supporting details
 - **Emphasis**: Semibold (600) for CTAs, provider names, and service pricing
+- **iOS Font Size Rule**: All input fields, selects, and textareas MUST be minimum 16px (text-base) to prevent iOS auto-zoom
 
-## Layout & Spacing System
-**Tailwind Units**: Standardize on 4, 6, 8, 12, 16, 24 for consistency
-- Container: max-w-7xl centered with px-6 lg:px-8
-- Section spacing: py-16 lg:py-24
-- Component gaps: gap-6 to gap-8 for grids
-- Card padding: p-6 to p-8
+## Mobile Layout & Spacing System
+**Mobile-First Tailwind Units**: Standardize on mobile sizes first, then scale up
+- Container: w-full px-4 sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8
+- Section spacing: py-8 sm:py-16 lg:py-24
+- Component gaps: gap-4 sm:gap-6 lg:gap-8 for grids
+- Card padding: p-4 sm:p-6 lg:p-8
+- Touch targets: Minimum 44x44px for all interactive elements (buttons, links, icons)
+
+## iOS Safe Area Support
+- All fixed headers must include `safe-area-top` class
+- All fixed footers/bottom navigation must include `safe-area-bottom` class
+- Fixed elements should respect left/right safe areas on notched devices
+- Use CSS env() variables: env(safe-area-inset-top), env(safe-area-inset-bottom), etc.
 
 ## Page Structure
 
