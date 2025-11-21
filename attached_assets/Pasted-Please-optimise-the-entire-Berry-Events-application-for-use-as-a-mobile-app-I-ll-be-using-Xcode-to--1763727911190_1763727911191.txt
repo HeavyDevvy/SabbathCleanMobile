@@ -1,0 +1,105 @@
+Please optimise the entire Berry Events application for use as a mobile app (I’ll be using Xcode to build and run it on iOS devices).
+
+1. Overall goal
+	•	Make the Berry Events app fully mobile-first, optimised for phone screens (iOS primarily).
+	•	Keep all existing features and flows exactly the same (no features removed), including:
+	•	Home / landing page
+	•	Service browsing & selection
+	•	Booking flow (all steps)
+	•	My Bookings / booking history
+	•	Cart / checkout
+	•	Join as Provider / Service Provider Application (all steps)
+	•	Any other existing pages or modals.
+	•	You can refactor layout, components and structure where needed only to optimise for mobile, but:
+	•	Do not change the logo
+	•	Do not change the colour palette
+	•	Do not break any existing functionality
+
+2. Branding requirements
+	•	Keep using the exact same Berry Events colour scheme everywhere in the app:
+	•	#44062D – primary dark
+	•	#3C0920 – secondary dark
+	•	#EED1C4 – warm cream
+	•	#F7F2EF – soft off-white / background
+	•	#C56B86 – muted rose accent
+	•	Remove or replace any colours that fall outside this palette (no extra blues/purples/greys unless they are already part of this palette).
+	•	Keep the Berry Events logo visible and correctly proportioned:
+	•	On the main header or top section of the app
+	•	Scaled properly for smaller screens (no stretching or pixelation)
+	•	Respect iOS safe areas (no logo or content cut off at the notch or home indicator area).
+
+3. Mobile layout & UX optimisation
+
+Make the entire app mobile-friendly and touch-optimised:
+	•	Convert any desktop-first layouts to mobile-first:
+	•	Use single-column layouts where appropriate.
+	•	Avoid horizontal scrolling unless intentionally needed (e.g., card carousels).
+	•	Ensure all content fits within typical phone widths (e.g. 320–430px).
+	•	Adjust spacing, font sizes and line heights so text is readable on small screens.
+	•	Ensure buttons and tap targets are large enough for touch:
+	•	Minimum recommended tap size ~44px height.
+	•	Adequate spacing between interactive elements.
+	•	Ensure all forms and multi-step flows are easy to use on mobile:
+	•	Inputs and labels should be clearly visible and not cramped.
+	•	Use mobile-friendly input types where possible:
+	•	Numbers → tel / numeric keyboard
+	•	Email → email keyboard
+	•	Date/time → mobile-friendly pickers
+	•	Ensure long forms scroll properly and that the keyboard does not hide fields or buttons.
+	•	Check all modals, popups and alerts:
+	•	They must scale and center correctly on small screens.
+	•	Content must be scrollable if it doesn’t fit vertically.
+
+4. Navigation for mobile
+	•	Optimise the main navigation for mobile:
+	•	Use either a bottom navigation bar or a mobile-friendly header with hamburger menu, depending on what fits better with the current codebase.
+	•	Key sections like Home, My Bookings, Join as Provider, Profile/Account should be easily reachable with one or two taps.
+	•	Make sure back navigation and Next/Previous step buttons in flows (booking, provider application, etc.) are clearly visible and easy to tap.
+	•	Ensure that navigation respects iOS safe areas (no buttons too close to edges).
+
+5. Compatibility with Xcode / iOS
+
+Prepare the app so it behaves well when wrapped or used in an iOS app (e.g. via WebView or similar):
+	•	Ensure layouts work smoothly on common iPhone screen sizes:
+	•	iPhone SE, iPhone 12/13/14/15 (regular + Pro/Max widths).
+	•	Avoid fixed widths that break on smaller screens.
+	•	Make sure scrolling is smooth and no content is cut off at the top/bottom.
+
+6. Performance & technical cleanup
+	•	Optimise for performance on mobile:
+	•	Avoid unnecessarily heavy components on initial load.
+	•	Lazy-load non-critical content where reasonable.
+	•	Ensure images are scaled/compressed appropriately for mobile.
+	•	Clean up any obvious technical issues:
+	•	Fix console warnings and errors.
+	•	Remove unused imports, dead code and redundant CSS where safe, without changing app behaviour.
+
+7. Preserve all existing features
+	•	All current functionality (bookings, provider onboarding, forms, validations, document uploads, profile picture upload, etc.) must continue to work after the mobile optimisation.
+	•	Do not remove any steps or logic from flows like:
+	•	House Cleaning booking process
+	•	Service Provider Application (all steps and legal requirement fields per service)
+	•	Payment, cart and confirmation pages
+	•	My Bookings and any dashboards.
+
+8. Error-free and stable
+
+After all changes:
+	•	The project must build and run without any error codes.
+	•	There must be no blank screens on any route or step.
+	•	No runtime errors in the browser console or during navigation.
+	•	Verify that:
+	•	Every route loads correctly.
+	•	All buttons and links still work.
+	•	All forms submit as expected.
+
+9. Final checks
+
+Before finishing, please:
+	•	Test the app in mobile view (using responsive dev tools) to confirm:
+	•	Every page is readable and usable without horizontal scrolling.
+	•	All interactive elements are touch-friendly.
+	•	Confirm that the logo, colour scheme, and branding are consistent and unchanged from a brand perspective.
+	•	Confirm that all core user journeys (browse → select service → book → confirm; join as provider → complete application; view/edit bookings) still function end-to-end with no issues.
+
+Do not change any feature logic unless required to fix a bug or layout issue for mobile.
